@@ -1,0 +1,60 @@
+import {
+  Globe, Briefcase, Layers, Calculator, Wrench, Code2, Rocket, Heart,
+  Star, Camera, Music, Gamepad2, BookOpen, Palette, Sparkles, Folder,
+} from "lucide-react";
+
+export const ICONS = {
+  globe: Globe, briefcase: Briefcase, layers: Layers, calculator: Calculator,
+  wrench: Wrench, code: Code2, rocket: Rocket, heart: Heart, star: Star,
+  camera: Camera, music: Music, gamepad: Gamepad2, book: BookOpen,
+  palette: Palette, sparkles: Sparkles, folder: Folder,
+};
+export const iconFor = (key) => ICONS[key] || Globe;
+
+export function TikTokIcon({ size = 20 }) {
+  // Lucide has no TikTok icon, so this is a simple stroke-style note that matches the others.
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+/** Returns a clean http(s) URL, or null if the input is not a usable web address. */
+export function normalizeUrl(input) {
+  const t = String(input || "").trim();
+  if (!t) return null;
+  let candidate = t;
+  if (!/^https?:\/\//i.test(t)) {
+    if (t.includes("://")) return null; // ftp://, javascript:… etc.
+    candidate = "https://" + t;
+  }
+  try {
+    const u = new URL(candidate);
+    if (!/^https?:$/.test(u.protocol)) return null;
+    if (!u.hostname.includes(".") && u.hostname !== "localhost") return null;
+    return u.href;
+  } catch {
+    return null;
+  }
+}
+
+export function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+export function isValidData(d) {
+  return !!d && typeof d === "object" &&
+    d.profile && typeof d.profile === "object" &&
+    Array.isArray(d.categories) && d.categories.every((c) => typeof c === "string") &&
+    Array.isArray(d.sites) &&
+    d.sites.every((s) => s && typeof s.name === "string" && typeof s.url === "string");
+}
+
+export const newId = () =>
+  (globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2)}`);
