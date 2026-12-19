@@ -10,10 +10,10 @@ export const siteData = {
   profile: {
     displayName: "Irish Mercado",
     username: "iririrish",
-    bio: "A little corner of the internet. All my creations in one place.",
+    bio: "All in 1.",
     initials: "IM",
     bannerHeading: "My Digital Space",
-    bannerSubtitle: "Everything I've built, one tap away.",
+    bannerSubtitle: "one tap away.",
     socials: {
       facebook: "https://www.facebook.com/irish.mercado1224",
       instagram: "",
@@ -29,6 +29,7 @@ export const siteData = {
   // icon options: globe, briefcase, layers, calculator, wrench, code, rocket,
   //               heart, star, camera, music, gamepad, book, palette, sparkles, folder
   sites: [
+    { id: "shared-tracker", name: "Shared Tracker", description: "Browse-only access code required", url: "https://script.google.com/macros/s/AKfycbzjyxe6J1COkHXUjRHH5RCJQdjLuxuqPf4e_AQGfH2vLzph8mf3UVSDPQSh1LH9CQ/exec", category: "Apps Script", icon: "folder", featured: false },
     { id: "portfolio", name: "My Portfolio", description: "Public portfolio", url: "https://script.google.com/macros/s/AKfycbxVMfU1i5cyvgtZCHQtnbSvltaw1_SuBJPCqNGmlnY-7QTDaO_8KleyaK4TicYuoD2yTQ/exec", category: "Portfolio", icon: "briefcase", featured: true },
     { id: "portfolio-desktop", name: "Portfolio Desktop", description: "Portfolio as a desktop OS", url: "https://portfolio-webdesktop-window-os.vercel.app/", category: "Portfolio", icon: "layers", featured: true },
     { id: "photobooth", name: "Photobooth", description: "Snap and save photos", url: "https://iririrish.github.io/irie/", category: "Projects", icon: "camera", featured: false },
