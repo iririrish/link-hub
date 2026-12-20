@@ -10,10 +10,10 @@ export const siteData = {
   profile: {
     displayName: "Irish Mercado",
     username: "iririrish",
-    bio: "A little corner of the internet. All my creations in one place.",
+    bio: "ALL IN 1.",
     initials: "IM",
-    bannerHeading: "My Digital Space",
-    bannerSubtitle: "Everything I've built, one tap away.",
+    bannerHeading: "WEBSITE ni rrrsh",
+    bannerSubtitle: "one tap away.",
     socials: {
       facebook: "https://www.facebook.com/irish.mercado1224",
       instagram: "",
@@ -37,7 +37,7 @@ export const siteData = {
     { id: "quizmaker", name: "Quiz Maker", description: "Build your own quizzes", url: "https://quiz-maker-red-kappa.vercel.app/", category: "Tools", icon: "book", featured: false },
     { id: "gform-quiz", name: "Google Form Quiz Maker", description: "Apps Script (school account)", url: "https://script.google.com/a/macros/g.batstate-u.edu.ph/s/AKfycbyZgK9YPcgdPp50dvH4ONQIyondZw9huCD5nzLsf7boIG1CH1BncDukWgGHHdBHlIpJqA/exec", category: "Apps Script", icon: "code", featured: false, image: "shots/gform-quiz.jpg" },
     { id: "finance", name: "Finance Tracker", description: "Apps Script", url: "https://script.google.com/macros/s/AKfycbzaeOZcqmi3awqaLtivVjBUeDJeX1Lj3qQzXpX2IerP7SmH_P9ZPLI3jRc6lJgmZKh-/exec", category: "Apps Script", icon: "calculator", featured: false, image: "shots/finance.jpg" },
-    { id: "shared-tracker", name: "Shared Tracker", description: "Access code required", url: "https://script.google.com/macros/s/AKfycbzjyxe6J1COkHXUjRHH5RCJQdjLuxuqPf4e_AQGfH2vLzph8mf3UVSDPQSh1LH9CQ/exec", category: "Apps Script", icon: "folder", featured: false },
+    { id: "memories arkive", name: "memories arkive", description: "VIEW-643B8B3D , CONTRIBUTE (add/edit):   ADD-4B9EE7AD , OWNER:    OWNER-1CB5C55A", url: "https://script.google.com/macros/s/AKfycbzjyxe6J1COkHXUjRHH5RCJQdjLuxuqPf4e_AQGfH2vLzph8mf3UVSDPQSh1LH9CQ/exec", category: "Apps Script", icon: "folder", featured: false },
     { id: "exam-studio", name: "Exam Studio", description: "Quiz maker · Google Form & HTML quiz", url: "https://script.google.com/macros/s/AKfycbzEigD9C8lGgfjX1V4PHy9L4Pk71qS7weSSUiCc6LM6D7pbRZBKxGS3Y0TeyHzQ_ts/exec", category: "Apps Script", icon: "book", featured: false, image: "shots/exam-studio.jpg" },
   ],
 };
