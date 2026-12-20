@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Plus, Pencil, Trash2, Star, Download, Upload, Copy, RotateCcw } from "lucide-react";
-import { ICONS, iconFor, normalizeUrl, newId, isValidData } from "./lib.jsx";
+import { ICONS, iconFor, normalizeUrl, newId, isValidData, hashPin } from "./lib.jsx";
 
 const EMPTY = { id: null, name: "", description: "", url: "", category: "", icon: "globe", featured: false, image: "" };
 
@@ -21,6 +21,8 @@ export default function Editor({ data, isLocal, saveError, onChange, onReset, on
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const fileRef = useRef(null);
+  const [pinInput, setPinInput] = useState("");
+  const [pinLine, setPinLine] = useState("");
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -65,6 +67,19 @@ export default function Editor({ data, isLocal, saveError, onChange, onReset, on
     } catch {
       setNote("Couldn’t copy automatically. Use “Download siteData.js” instead.");
     }
+  }
+  async function makePinLine() {
+    if (pinInput.length < 4) return setNote("Use at least 4 characters. Longer is safer.");
+    try {
+      setPinLine(`export const PIN_HASH = "${await hashPin(pinInput)}";`);
+      setNote("");
+    } catch {
+      setNote("This browser can’t create the PIN line. Open the site over https.");
+    }
+  }
+  async function copyPinLine() {
+    try { await navigator.clipboard.writeText(pinLine); setNote("Copied. Paste it into src/data/access.js on GitHub and commit."); }
+    catch { setNote("Couldn’t copy. Select the line and copy it by hand."); }
   }
   function importFile(e) {
     const file = e.target.files?.[0];
@@ -212,6 +227,20 @@ export default function Editor({ data, isLocal, saveError, onChange, onReset, on
                 <button className="ghost" onClick={() => fileRef.current?.click()}><Upload size={16} /> Import JSON</button>
                 <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={importFile} />
               </div>
+
+              <h3>Site PIN</h3>
+              <p className="hint">Type a PIN, then paste the line it gives you into <code>src/data/access.js</code> and commit. This is a casual lock only, so never put secrets on this site.</p>
+              <div className="row">
+                <input className="pin-input" type="password" autoComplete="off" value={pinInput} placeholder="New PIN"
+                  onChange={(e) => { setPinInput(e.target.value); setPinLine(""); }} />
+                <button className="ghost" onClick={makePinLine}>Make PIN line</button>
+              </div>
+              {pinLine && (
+                <>
+                  <code className="pin-line">{pinLine}</code>
+                  <button className="ghost" onClick={copyPinLine}><Copy size={16} /> Copy line</button>
+                </>
+              )}
 
               <h3>Start over</h3>
               <button className="ghost danger-text" disabled={!isLocal}

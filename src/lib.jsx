@@ -75,3 +75,10 @@ export function previewSrc(site, href) {
   if (!/^https?:\/\//i.test(href)) return null;
   return `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=600&h=800`;
 }
+
+/** Turns a PIN into a SHA-256 hash so the PIN itself is never stored in the code. */
+export async function hashPin(pin) {
+  const data = new TextEncoder().encode("link-hub:v1:" + pin);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
