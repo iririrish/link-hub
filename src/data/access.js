@@ -9,4 +9,4 @@
 // Never put secrets (admin links, owner codes) on this site.
 // ─────────────────────────────────────────────────────────────
 
-export const PIN_HASH = "2b3f8b0cf2d7d1b251229dafb2162e170ef0298e4c5784c397927a4de2daf879";
+export const PIN_HASH = "089225be254df7409a54628ed11e611c9a50bf8b98a4724d8b4bd028b9ee7ed4";
