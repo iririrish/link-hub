@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Facebook, Instagram, Github, Linkedin, Youtube, Search, ExternalLink, Pencil, Star, X, Info } from "lucide-react";
 import { siteData as published } from "./data/siteData.js";
 import Editor from "./Editor.jsx";
-import { iconFor, TikTokIcon, normalizeUrl, hostOf, isValidData } from "./lib.jsx";
+import { iconFor, TikTokIcon, normalizeUrl, hostOf, isValidData, previewSrc } from "./lib.jsx";
 
 const STORAGE_KEY = "linkhub:local-edits:v1";
 const PALETTES = [
@@ -161,24 +161,9 @@ export default function App() {
           ) : (
             <ul className="grid">
               {visible.map((s) => {
-                const Icon = iconFor(s.icon);
                 const [a, b] = PALETTES[Math.max(0, categories.indexOf(s.category)) % PALETTES.length];
                 const href = normalizeUrl(s.url) || "#";
-                return (
-                  <li key={s.id}>
-                    <a className="card" href={href} target="_blank" rel="noopener noreferrer"
-                       style={{ "--a": a, "--b": b }} aria-label={`${s.name} — open website`}>
-                      <span className="card-icon"><Icon size={44} strokeWidth={1.5} /></span>
-                      {s.featured && <span className="badge"><Star size={12} fill="currentColor" /> Featured</span>}
-                      <ExternalLink className="ext" size={16} />
-                      <span className="card-info">
-                        <strong>{s.name}</strong>
-                        {s.description && <em>{s.description}</em>}
-                        <small>{hostOf(href)}</small>
-                      </span>
-                    </a>
-                  </li>
-                );
+                return <Card key={s.id} site={s} href={href} a={a} b={b} />;
               })}
             </ul>
           )}
@@ -197,5 +182,31 @@ export default function App() {
         />
       )}
     </div>
+  );
+}
+
+function Card({ site: s, href, a, b }) {
+  const Icon = iconFor(s.icon);
+  const src = previewSrc(s, href);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <li>
+      <a className="card" href={href} target="_blank" rel="noopener noreferrer"
+         style={{ "--a": a, "--b": b }} aria-label={`${s.name} — open website`}>
+        {src && !failed && (
+          <img className={"shot" + (loaded ? " on" : "")} src={src} alt="" loading="lazy"
+               onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+        )}
+        <span className={"card-icon" + (loaded ? " hide" : "")}><Icon size={44} strokeWidth={1.5} /></span>
+        {s.featured && <span className="badge"><Star size={12} fill="currentColor" /> Featured</span>}
+        <ExternalLink className="ext" size={16} />
+        <span className="card-info">
+          <strong>{s.name}</strong>
+          {s.description && <em>{s.description}</em>}
+          <small>{hostOf(href)}</small>
+        </span>
+      </a>
+    </li>
   );
 }
