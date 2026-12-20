@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, Plus, Pencil, Trash2, Star, Download, Upload, Copy, RotateCcw } from "lucide-react";
 import { ICONS, iconFor, normalizeUrl, newId, isValidData } from "./lib.jsx";
 
-const EMPTY = { id: null, name: "", description: "", url: "", category: "", icon: "globe", featured: false };
+const EMPTY = { id: null, name: "", description: "", url: "", category: "", icon: "globe", featured: false, image: "" };
 
 function download(filename, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -121,6 +121,9 @@ export default function Editor({ data, isLocal, saveError, onChange, onReset, on
               <label className="field"><span>Website address</span>
                 <input value={form.url} placeholder="https://example.com" inputMode="url"
                   onChange={(e) => setForm({ ...form, url: e.target.value })} /></label>
+              <label className="field"><span>Preview image (optional)</span>
+                <input value={form.image || ""} placeholder="blank = auto screenshot · none = no preview"
+                  onChange={(e) => setForm({ ...form, image: e.target.value })} /></label>
               <label className="field"><span>Category</span>
                 <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                   {categories.map((c) => <option key={c}>{c}</option>)}
