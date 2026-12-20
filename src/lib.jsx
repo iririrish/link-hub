@@ -58,3 +58,20 @@ export function isValidData(d) {
 
 export const newId = () =>
   (globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+
+/**
+ * Where a card's preview picture comes from.
+ *  site.image = "none"        -> no preview (gradient + icon only)
+ *  site.image = "shots/a.png" -> your own picture, placed in the repo's public/ folder
+ *  site.image = "https://..." -> any image address
+ *  site.image empty           -> automatic screenshot of the page (WordPress mShots, free, no key)
+ */
+export function previewSrc(site, href) {
+  const img = String(site.image || "").trim();
+  if (img.toLowerCase() === "none") return null;
+  if (img) {
+    return /^https?:\/\//i.test(img) ? img : import.meta.env.BASE_URL + img.replace(/^\/+/, "");
+  }
+  if (!/^https?:\/\//i.test(href)) return null;
+  return `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=600&h=800`;
+}
